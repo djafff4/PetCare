@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
@@ -6,8 +7,9 @@ import { hashPassword, encryptPII, generateCode } from './crypto.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const dataDir = path.resolve(__dirname, '../data');
-const uploadsDir = path.resolve(__dirname, '../uploads');
+const isVercel = Boolean(process.env.VERCEL);
+const dataDir = isVercel ? path.join(os.tmpdir(), 'petcare-data') : path.resolve(__dirname, '../data');
+const uploadsDir = isVercel ? path.join(os.tmpdir(), 'petcare-uploads') : path.resolve(__dirname, '../uploads');
 
 fs.mkdirSync(dataDir, { recursive: true });
 fs.mkdirSync(uploadsDir, { recursive: true });

@@ -71,7 +71,7 @@ app.use((err, _req, res, _next) => {
   res.status(err.status || 500).json({ error: err.message || 'Terjadi kesalahan pada server.' });
 });
 
-if (process.env.NO_LISTEN !== 'true') {
+if (!process.env.VERCEL && process.env.NO_LISTEN !== 'true') {
   app.listen(PORT, () => {
     console.log(`[PetCare Connect API] Berjalan di http://localhost:${PORT}`);
     startReminderScheduler();
