@@ -1,0 +1,16 @@
+{
+  "name": "petcare-connect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PetCare Connect — Platform Reservasi Layanan & Riwayat Perawatan Hewan Peliharaan Kota Tegal",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --prefix client",
+    "start": "node server/src/index.js",
+    "seed": "node server/src/seed-cli.js",
+    "test:api": "node server/src/verify-prd.js"
+  }
+}

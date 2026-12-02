@@ -1,0 +1,9 @@
+node_modules/
+client/dist/
+.env
+server/data/*.sqlite
+server/data/*.sqlite-wal
+server/data/*.sqlite-shm
+server/uploads/izin-*
+.DS_Store
+*.log
